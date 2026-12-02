@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f2efe9">
+  <meta name="robots" content="noindex">
+  <title>Prueba Wheelp · Demo con datos ficticios</title>
+  <link rel="canonical" href="https://wheelp.app/demo.html">
+  <meta name="description" content="Demo interactiva de Wheelp con datos ficticios: así se ve la app.">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <style>
+    :root { --g:#3cb54a; --gd:#2a8a36; --ink:#1c1c1e; --soft:#5f6368; --card:rgba(238,238,233,.9); --fill:#ececec; --bad:#c62828; --warn:#b85c00; }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html,body { margin:0; height:100%; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif; color:var(--ink); background:#e9e7e1; display:grid; place-items:center; }
+    .phone { position:relative; width:100%; height:100dvh; overflow:hidden; background:#fff; }
+    @media (min-width:520px) { .phone { width:390px; height:844px; max-height:96vh; border-radius:44px; border:10px solid #111; box-shadow:0 30px 80px -20px rgba(0,0,0,.45); } }
+    .screen { position:absolute; inset:0; display:flex; flex-direction:column; background:#fff; padding:max(env(safe-area-inset-top),16px) 22px max(env(safe-area-inset-bottom),20px); }
+    .screen[hidden], [hidden] { display:none !important; }
+    h1 { font-size:1.7rem; line-height:1.15; margin:0; text-align:center; letter-spacing:-.01em; }
+    h1:focus { outline:none; }
+    svg.i { width:1.25em; height:1.25em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+    /* Etiqueta de demo */
+    .tag { position:absolute; z-index:20; top:max(env(safe-area-inset-top),10px); left:50%; transform:translateX(-50%); background:#fff3e0; color:#7a3d00; border:1px solid #f0c27a; border-radius:99px; padding:3px 12px; font-size:.78rem; font-weight:700; white-space:nowrap; }
+    /* Botones */
+    .pill { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:52px; border-radius:99px; border:2px solid var(--g); background:var(--g); color:#fff; font:inherit; font-weight:700; font-size:1.08rem; cursor:pointer; text-decoration:none; }
+    .pill.out { background:transparent; color:var(--g); }
+    .pill:active { transform:scale(.98); opacity:.85; }
+    .pill:focus-visible,.seg button:focus-visible,.search:focus-visible,.link:focus-visible { outline:3px solid #0a5d1a; outline-offset:2px; }
+    /* Onboarding */
+    #s-onb { align-items:center; }
+    #s-onb .logo { margin-top:12vh; width:190px; }
+    #s-onb h1 { margin-top:auto; margin-bottom:auto; }
+    #s-onb .btns { width:100%; display:grid; gap:12px; margin-bottom:8px; }
+    /* Mapa */
+    #s-map { padding:0; background:#f2efe9; }
+    #map { position:absolute; inset:0; width:100%; height:100%; }
+    .searchrow { position:absolute; z-index:5; left:14px; right:14px; top:calc(max(env(safe-area-inset-top),10px) + 30px); display:flex; gap:10px; }
+    .search { flex:1; display:flex; align-items:center; gap:10px; background:var(--card); backdrop-filter:blur(18px); border-radius:99px; padding:14px 16px; font:inherit; font-size:1.02rem; border:0; text-align:left; color:var(--ink); }
+    .round { width:50px; height:50px; border-radius:50%; background:var(--card); backdrop-filter:blur(18px); display:grid; place-items:center; color:#d32f2f; flex:none; }
+    .sheet { position:absolute; z-index:5; left:12px; right:12px; bottom:14px; background:var(--card); backdrop-filter:blur(22px); border-radius:26px; padding:16px 16px 14px; box-shadow:0 8px 40px -10px rgba(0,0,0,.3); }
+    .sheet .top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+    .sheet h2 { margin:0; font-size:1.3rem; line-height:1.2; } .sheet .addr { color:var(--soft); font-size:.88rem; margin-top:2px; }
+    .badge { background:var(--g); color:#fff; border-radius:14px; padding:7px 12px; text-align:center; font-weight:800; font-size:1.15rem; line-height:1.05; flex:none; }
+    .badge small { display:block; font-size:.72rem; font-weight:700; }
+    .crit { list-style:none; padding:0; margin:12px 0 4px; }
+    .crit li { display:flex; align-items:center; gap:12px; padding:7px 0; font-size:1rem; }
+    .crit .n { flex:1; } .crit .ico { width:26px; text-align:center; color:#444; }
+    .st { display:flex; align-items:center; gap:6px; font-weight:650; font-size:.92rem; }
+    .st.ok { color:var(--gd); } .st.lim { color:var(--warn); } .st.no { color:var(--bad); }
+    .src { color:var(--soft); font-size:.78rem; margin:2px 0 10px; }
+    .seg { display:flex; background:#dedcd6; border-radius:99px; padding:3px; margin:10px 0; }
+    .seg button { flex:1; border:0; background:transparent; font:inherit; font-weight:600; padding:8px; border-radius:99px; cursor:pointer; }
+    .seg button[aria-pressed=true] { background:#fff; }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .two .pill { min-height:48px; }
+    .sheet .pill.main { min-height:54px; margin-top:6px; }
+    /* Buscando */
+    #s-wait { align-items:center; justify-content:center; text-align:center; gap:18px; }
+    .spin { width:44px; height:44px; border:5px solid #e3e3e3; border-top-color:var(--g); border-radius:50%; animation:s 1s linear infinite; }
+    @keyframes s { to { transform:rotate(360deg); } }
+    @media (prefers-reduced-motion:reduce) { .spin { animation:none; border-top-color:#e3e3e3; } }
+    /* Ayudante */
+    #s-help { background:#f6f6f6; padding-top:44px; overflow:auto; }
+    .av { width:120px; height:120px; border-radius:50%; background:#ececec; border:2px solid #b9e3be; display:grid; place-items:center; margin:6px auto 8px; color:#7b7b7b; }
+    .av svg { width:60px; height:60px; fill:#7b7b7b; stroke:none; }
+    #s-help h1 { font-size:2.1rem; }
+    .sub { text-align:center; color:var(--soft); margin:6px 0 8px; font-size:.98rem; }
+    .ver { display:flex; justify-content:center; align-items:center; gap:6px; color:var(--gd); font-weight:700; margin-bottom:12px; }
+    .stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+    .stat { background:var(--fill); border-radius:16px; padding:10px; text-align:center; font-size:.85rem; color:#444; }
+    .stat b { display:flex; justify-content:center; align-items:center; gap:6px; font-size:1.2rem; color:var(--ink); }
+    .eta { text-align:center; font-weight:800; font-size:1.2rem; display:flex; justify-content:center; align-items:center; gap:8px; margin:6px 0 12px; }
+    .code { background:var(--fill); border-radius:20px; padding:12px; text-align:center; margin-bottom:10px; }
+    .code .l { color:var(--gd); font-weight:700; font-size:.88rem; display:flex; justify-content:center; align-items:center; gap:6px; }
+    .code .d { font-size:2.5rem; font-weight:800; letter-spacing:.06em; margin:2px 0; font-variant-numeric:tabular-nums; }
+    .code .h { color:var(--soft); font-size:.8rem; }
+    .acts { margin-top:auto; display:grid; gap:10px; padding-top:10px; }
+    .sos { justify-self:center; background:#e53935; color:#fff; border:0; border-radius:99px; padding:8px 18px; font:inherit; font-weight:800; display:flex; gap:6px; align-items:center; cursor:pointer; }
+    /* Final */
+    #s-done { justify-content:center; gap:14px; text-align:center; }
+    #s-done p { color:var(--soft); margin:0; }
+    .link { color:var(--g); font-weight:700; background:none; border:0; font:inherit; cursor:pointer; padding:10px; }
+    .toast { position:absolute; z-index:30; left:18px; right:18px; bottom:24px; background:#222; color:#fff; border-radius:14px; padding:12px 14px; font-size:.9rem; text-align:center; }
+  </style>
+</head>
+<body>
+<div class="phone" id="app">
+  <div class="tag" role="note">Demo con datos ficticios</div>
+
+  <!-- 1. Onboarding -->
+  <section class="screen" id="s-onb" aria-labelledby="h-onb">
+    <img class="logo" src="img/logo.svg" alt="Wheelp">
+    <h1 id="h-onb" tabindex="-1">¿Qué tipo de discapacidad tiene?</h1>
+    <div class="btns">
+      <button class="pill" data-type="physical"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg>Física</button>
+      <button class="pill" data-type="hearing"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg>Auditiva</button>
+      <button class="pill" data-type="visual"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>Visual</button>
+    </div>
+  </section>
+
+  <!-- 2. Mapa + ficha -->
+  <section class="screen" id="s-map" hidden aria-labelledby="h-map">
+    <svg id="map" viewBox="0 0 390 824" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <h1 id="h-map" tabindex="-1" class="visually-hidden" style="position:absolute;left:-9999px">Café La Glorieta</h1>
+    <div class="searchrow">
+      <div class="search" role="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Café La Glorieta</div>
+      <div class="round" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" style="width:30px;height:30px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.66V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.66"/></svg></div>
+    </div>
+    <div class="sheet">
+      <div class="top">
+        <div><h2>Café La Glorieta</h2><div class="addr">Calle Inventada 12, Madrid (no existe)</div></div>
+        <div class="badge" id="pct" aria-label=""><span></span><small>accesible</small></div>
+      </div>
+      <ul class="crit" id="crit"></ul>
+      <p class="src">Datos de ejemplo inventados para esta demo.</p>
+      <button class="pill main" id="b-help"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>Pedir ayudante</button>
+      <div class="seg" role="group" aria-label="Modo de desplazamiento"><button aria-pressed="true">A pie</button><button aria-pressed="false">Transporte</button></div>
+      <div class="two"><button class="pill out" id="b-cancel">Cancelar</button><button class="pill" id="b-go"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>Ir</button></div>
+    </div>
+  </section>
+
+  <!-- 3. Buscando -->
+  <section class="screen" id="s-wait" hidden aria-labelledby="h-wait">
+    <div class="spin" aria-hidden="true"></div>
+    <h1 id="h-wait" tabindex="-1" style="font-size:1.3rem">Buscando ayudantes cerca…</h1>
+    <p class="sub">Simulación: no se avisa a nadie.</p>
+  </section>
+
+  <!-- 4. Ayudante -->
+  <section class="screen" id="s-help" hidden aria-labelledby="h-help">
+    <div class="av" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0z"/></svg></div>
+    <h1 id="h-help" tabindex="-1">Marta</h1>
+    <p class="sub">Ha aceptado tu petición a Café La Glorieta</p>
+    <div class="ver"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Ayudante ficticia: no es una persona real</div>
+    <div class="stats">
+      <div class="stat"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>—</b>Aún sin valoraciones</div>
+      <div class="stat"><b>0</b>servicios completados</div>
+    </div>
+    <div class="eta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Llega en unos 6 min (estimado)</div>
+    <div class="code"><div class="l">Código de verificación</div><div class="d" aria-label="4 8 2, 9 1 3">482 913</div><div class="h">Muestra este número al ayudante y confirma que coincide con el suyo.</div></div>
+    <div class="acts">
+      <button class="pill" id="b-accept"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Aceptar ayudante</button>
+      <div class="two">
+        <button class="pill out" data-toast="En la demo el chat no está disponible."><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Chat</button>
+        <button class="pill out" data-toast="En la demo no hay más ayudantes."><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Buscar otro</button>
+      </div>
+      <button class="sos" data-toast="En la demo no se avisa a nadie."><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>SOS</button>
+    </div>
+  </section>
+
+  <!-- 5. Fin -->
+  <section class="screen" id="s-done" hidden aria-labelledby="h-done">
+    <h1 id="h-done" tabindex="-1">Marta va de camino</h1>
+    <p>Esto era una simulación: no se ha avisado a nadie y Marta no existe.</p>
+    <p><strong>Así funciona Wheelp.</strong> Pronto en el App Store, en España: lugares reales, datos de la comunidad y rutas accesibles.</p>
+    <a class="pill" href="index.html#waitlist">Avísame del lanzamiento</a>
+    <button class="link" id="b-again">Repetir la demo</button>
+  </section>
+</div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var SV = function (p) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>'; };
+  var IC = {
+    steps: SV('<circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/>'),
+    lift: SV('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="m8 15 3 3 3-3M11 18V9M13 9l3-3 3 3" transform="translate(-3 0)"/>'),
+    wc: '<b style="font-size:.8rem">WC</b>', park: '<b style="font-size:1.1rem">P</b>',
+    braille: SV('<circle cx="8" cy="6" r="1.4"/><circle cx="16" cy="6" r="1.4"/><circle cx="8" cy="12" r="1.4"/><circle cx="8" cy="18" r="1.4"/><circle cx="16" cy="18" r="1.4"/>'),
+    dots: SV('<circle cx="6" cy="6" r="1.4"/><circle cx="12" cy="6" r="1.4"/><circle cx="18" cy="6" r="1.4"/><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/><circle cx="6" cy="18" r="1.4"/><circle cx="12" cy="18" r="1.4"/><circle cx="18" cy="18" r="1.4"/>'),
+    audio: SV('<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>'),
+    paw: SV('<circle cx="6" cy="10" r="1.6"/><circle cx="10" cy="6" r="1.6"/><circle cx="14" cy="6" r="1.6"/><circle cx="18" cy="10" r="1.6"/><path d="M12 12c-3 0-5 3-5 5 0 2 2 2.5 5 1 3 1.500 5 1 5-1 0-2-2-5-5-5z"/>'),
+    ear: SV('<path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/>'),
+    bell: SV('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'),
+    cap: SV('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 15h4M15 15h2M7 11h2M13 11h4"/>'),
+    chat: SV('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7M17 12H7"/>')
+  };
+  var CK = SV('<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>');
+  var LM = SV('<circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16h.01"/>');
+  var NO = SV('<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>');
+  var ST = { ok: ['Disponible', CK], lim: ['Limitado', LM], no: ['No disponible', NO] };
+  var DATA = {
+    physical: [['Entrada sin escalones', 'steps', 'ok'], ['Ascensor', 'lift', 'lim'], ['Aseo adaptado', 'wc', 'ok'], ['Aparcamiento accesible', 'park', 'no']],
+    visual:   [['Señalización en braille', 'braille', 'no'], ['Pavimento podotáctil', 'dots', 'lim'], ['Audioguía', 'audio', 'ok'], ['Admite perro guía', 'paw', 'ok']],
+    hearing:  [['Bucle magnético', 'ear', 'no'], ['Avisos visuales', 'bell', 'ok'], ['Subtítulos / pantallas', 'cap', 'lim'], ['Atención por texto', 'chat', 'ok']]
+  };
+  var screens = ['s-onb', 's-map', 's-wait', 's-help', 's-done'], timer, tt;
+
+  function show(id) {
+    clearTimeout(timer);
+    screens.forEach(function (s) { document.getElementById(s).hidden = s !== id; });
+    var h = document.querySelector('#' + id + ' h1'); if (h) h.focus({ preventScroll: true });
+  }
+  function toast(t) {
+    var old = $('.toast'); if (old) old.remove(); clearTimeout(tt);
+    var d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t;
+    $('#app').appendChild(d); tt = setTimeout(function () { d.remove(); }, 2200);
+  }
+  function drawMap() {
+    var s = '<rect width="390" height="824" fill="#f2efe9"/>' +
+      '<path d="M0 520 Q90 470 200 500 T390 470 V640 Q250 620 130 650 T0 640z" fill="#cfe8c1"/>' +
+      '<rect x="270" y="60" width="90" height="70" rx="8" fill="#cfe8c1"/>';
+    for (var x = 20; x < 390; x += 62) for (var y = 10; y < 824; y += 58) if ((x * 7 + y * 3) % 5) s += '<rect x="' + (x + 6) + '" y="' + (y + 6) + '" width="44" height="40" rx="3" fill="#ebe2cf"/>';
+    var st = '';
+    for (x = 12; x < 390; x += 62) st += 'M' + x + ' 0V824';
+    for (y = 2; y < 824; y += 58) st += 'M0 ' + y + 'H390';
+    s += '<path d="' + st + '" stroke="#fff" stroke-width="7" fill="none"/>' +
+      '<path d="M0 760 L390 300" stroke="#fff" stroke-width="12" fill="none"/><path d="M0 760 L390 300" stroke="#d9d3c4" stroke-width="1" fill="none" transform="translate(0 7)"/>' +
+      '<text x="30" y="414" font-size="9" fill="#6b6b6b" letter-spacing="2" font-weight="700">BARRIO IMAGINARIO</text>' +
+      '<text x="230" y="560" font-size="9" fill="#3b7a3b" letter-spacing="2" font-weight="700">PARQUE INVENTADO</text>' +
+      '<g transform="translate(195 340)"><path d="M0 0 L-9 -14 L9 -14z" fill="#2e9e3c" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="0" cy="-30" r="19" fill="#2e9e3c" stroke="#fff" stroke-width="3"/><circle cx="0" cy="-35" r="3.5" fill="#fff"/><rect x="-1.8" y="-29" width="3.6" height="10" rx="1.8" fill="#fff"/></g>';
+    $('#map').innerHTML = s;
+  }
+  drawMap();
+
+  document.querySelectorAll('[data-type]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var rows = DATA[b.dataset.type], ok = rows.filter(function (r) { return r[2] === 'ok'; }).length;
+      var pct = Math.round(ok / rows.length * 100);
+      $('#pct span').textContent = pct + '%'; $('#pct').setAttribute('aria-label', pct + '% accesible');
+      $('#crit').innerHTML = rows.map(function (r) {
+        return '<li><span class="ico" aria-hidden="true">' + IC[r[1]] + '</span><span class="n">' + r[0] + '</span>' +
+          '<span class="st ' + r[2] + '">' + ST[r[2]][1] + ST[r[2]][0] + '</span></li>';
+      }).join('');
+      show('s-map');
+    });
+  });
+  $('#b-cancel').onclick = function () { show('s-onb'); };
+  $('#b-go').onclick = function () { toast('En la demo no hay navegación.'); };
+  document.querySelectorAll('.seg button').forEach(function (b) {
+    b.onclick = function () { document.querySelectorAll('.seg button').forEach(function (o) { o.setAttribute('aria-pressed', o === b); }); };
+  });
+  $('#b-help').onclick = function () { show('s-wait'); timer = setTimeout(function () { show('s-help'); }, 1800); };
+  $('#b-accept').onclick = function () { show('s-done'); };
+  $('#b-again').onclick = function () { show('s-onb'); };
+  document.querySelectorAll('[data-toast]').forEach(function (b) { b.onclick = function () { toast(b.dataset.toast); }; });
+})();
+</script>
+<script src="js/consent.js"></script>
+</body>
+</html>
