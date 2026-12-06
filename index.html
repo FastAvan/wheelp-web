@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wheelp, app de accesibilidad de lugares reales - Antes de salir, ya sabes si vas a poder entrar</title>
   <link rel="canonical" href="https://wheelp.app/">
-  <meta name="description" content="Wheelp reúne información de accesibilidad de sitios reales para personas con discapacidad física, visual o auditiva. Próximamente en el App Store, en España.">
+  <meta name="description" content="Wheelp reúne información de accesibilidad de sitios reales para personas con discapacidad física, visual o auditiva. Ya disponible en el App Store, en España. La primera versión es gratis y cubre la accesibilidad física.">
   <link rel="icon" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css?v=20260901b">
@@ -19,7 +19,7 @@
         <a class="navlink" href="privacidad.html">Privacidad</a>
         <a class="navlink" href="terminos.html">Términos</a>
         <a class="pill pill-outline" href="#ayudantes">Ser ayudante</a>
-        <a class="pill pill-outline" href="#waitlist">Lista de espera</a>
+        <a class="pill pill-outline" href="https://apps.apple.com/es/app/wheelp/id6798057293">Descargar</a>
       </nav>
     </div>
   </header>
@@ -28,24 +28,15 @@
     <section class="hero">
       <div class="wrap-narrow">
         <div class="hero-copy reveal" id="waitlist">
-          <span class="badge">Próximamente en el App Store · España</span>
+          <span class="badge">Ya disponible en el App Store · España</span>
           <h1>Antes de salir, ya sabes si vas a poder entrar.</h1>
           <p class="lead">
             Wheelp reúne información de accesibilidad de sitios reales, entrada sin escalones, ascensor,
             aseo adaptado, bucle magnético, para que el viaje lo decidas tú, no la sorpresa al llegar.
           </p>
 
-          <form id="waitlist-form" class="waitlist" novalidate>
-            <label for="email" class="visually-hidden">Correo electrónico</label>
-            <input id="email" name="email" type="email" placeholder="tu@email.com" required
-                   autocomplete="email" aria-describedby="waitlist-note">
-            <label for="provincia" class="visually-hidden">Provincia</label>
-            <select id="provincia" name="province" class="provincia" required
-                    aria-describedby="waitlist-note"></select>
-            <button type="submit" class="pill">Avísame</button>
-          </form>
-          <p id="waitlist-note" class="form-note" role="status" aria-live="polite"></p>
-          <p class="privacy-note">Usamos tu email para avisarte del lanzamiento y tu provincia para saber dónde abrimos primero. <a href="privacidad.html">Política de privacidad</a>.</p>
+          <a class="pill pill-filled" href="https://apps.apple.com/es/app/wheelp/id6798057293">Descargar en el App Store</a>
+          <p class="privacy-note">Gratis. La primera versión cubre la accesibilidad física; la visual y la auditiva llegarán más adelante. Empezamos por Madrid.</p>
         </div>
       </div>
     </section>
@@ -274,7 +265,6 @@
       });
     }
 
-    wireWaitlistForm('waitlist-form', 'waitlist-note', 'user');
     wireWaitlistForm('helper-form', 'helper-note', 'helper');
     wireWaitlistForm('business-form', 'business-note', 'business');
 
